@@ -222,7 +222,8 @@ class MavenRepository:
         """Resolve the coordinates and attributes of one dependency."""
         group = expand(text(item, "groupId"), props)
         artifact = expand(text(item, "artifactId"), props)
-        version = text(item, "version") or management.get((group, artifact), "")
+        version = text(item, "version")
+        version = version or management.get((group, artifact), "")
         version = expand(version, props)
         coordinate = parse_coordinate(f"{group}:{artifact}:{version}")
         scope = expand(text(item, "scope", "compile"), props)

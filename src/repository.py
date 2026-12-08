@@ -24,10 +24,14 @@ class TestRepository:
         if not isinstance(self.graph, dict):
             raise ValueError("test repository must be a JSON object")
         for package, dependencies in self.graph.items():
-            if not NAME.fullmatch(package) or not isinstance(dependencies, list):
+            if not NAME.fullmatch(package) or not isinstance(
+                dependencies, list
+            ):
                 raise ValueError(f"invalid test package entry: {package!r}")
             for dependency in dependencies:
-                if not isinstance(dependency, str) or dependency not in self.graph:
+                if not isinstance(dependency, str) or (
+                    dependency not in self.graph
+                ):
                     raise ValueError(f"unknown dependency {dependency!r}")
 
     def dependencies(self, package):
