@@ -4,6 +4,7 @@ from .config import read_args
 from .graph import build_graph
 from .maven import MavenRepository
 from .repository import MavenGraphSource, TestRepository
+from .reverse import ReverseSource
 
 
 def source_and_root(args):
@@ -29,6 +30,10 @@ def main():
             for dependency in source.dependencies(root):
                 print(dependency)
             return
+        if args.reverse or args.stage == 4:
+            if not args.test:
+                raise ValueError("reverse lookup requires a test repository")
+            source = ReverseSource(source)
         graph = build_graph(source, root, args.max_depth)
         for package, dependencies in graph.items():
             print(f"{package}: {', '.join(map(str, dependencies))}")
