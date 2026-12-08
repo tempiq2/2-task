@@ -184,7 +184,8 @@ class MavenRepository:
     def merge_management(self, root, props, management):
         """Merge local managed dependencies and imported BOMs."""
         section = child(root, "dependencyManagement")
-        section = child(section, "dependencies") if section is not None else None
+        if section is not None:
+            section = child(section, "dependencies")
         if section is None:
             return
         for item in section:

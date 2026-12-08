@@ -192,7 +192,13 @@ python -m src --package junit:junit --version 4.13.2 \
 </project>
 ```
 
-В этой папке выполните `mvn dependency:tree`. В проекте программы выполните
+Либо используйте готовый `examples/maven-comparison-pom.xml` из проекта:
+
+```bash
+mvn -f examples/maven-comparison-pom.xml dependency:tree
+```
+
+В папке со своим `pom.xml` выполните `mvn dependency:tree`. В проекте программы выполните
 команду для `junit:junit` из предыдущего раздела и сопоставьте зависимости
 `junit` с веткой `junit` в выводе Maven. Аналогично повторите для двух других
 пакетов, изменив координаты в POM и команде программы. Учитывайте глубину,
