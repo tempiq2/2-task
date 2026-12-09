@@ -5,9 +5,10 @@ import re
 from urllib.error import URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 TIMEOUT = 20
+COORDINATE_PART_COUNT = 3
 PROPERTY = re.compile(r"\$\{([^}]+)\}")
 SAFE_PART = re.compile(r"[A-Za-z0-9_.+-]+")
 
@@ -77,7 +78,7 @@ def checked_part(value, label):
 def parse_coordinate(value):
     """Parse a coordinate with its explicit version."""
     pieces = value.split(":")
-    if len(pieces) != 3:
+    if len(pieces) != COORDINATE_PART_COUNT:
         raise ValueError(f"expected group:artifact:version, got {value!r}")
     return Coordinate(*(checked_part(part, "coordinate") for part in pieces))
 
@@ -97,8 +98,10 @@ class MavenRepository:
         request = Request(url, headers={"User-Agent": "maven-graph-18/1.0"})
         try:
             with urlopen(request, timeout=TIMEOUT) as response:
-                return ET.fromstring(response.read())
-        except (URLError, OSError, ET.ParseError, ValueError) as error:
+                return element_tree.fromstring(response.read())
+        except (
+            URLError, OSError, element_tree.ParseError, ValueError
+        ) as error:
             raise ValueError(f"cannot read {url}: {error}") from error
 
     def artifact_path(self, group, artifact):

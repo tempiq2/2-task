@@ -10,6 +10,12 @@ from .repository import MavenGraphSource, TestRepository
 from .reverse import ReverseSource
 
 
+CONFIG_STAGE = 1
+DIRECT_STAGE = 2
+GRAPH_STAGE = 3
+REVERSE_STAGE = 4
+
+
 def source_and_root(args):
     """Create the requested source and resolve the root package."""
     if args.test:
@@ -35,12 +41,12 @@ def print_direct(source, root):
 
 def print_graph(args, source, root):
     """Build the graph and output the chosen stage representation."""
-    if args.reverse or args.stage == 4:
+    if args.reverse or args.stage == REVERSE_STAGE:
         if not args.test:
             raise ValueError("reverse lookup requires an enumerable test file")
         source = ReverseSource(source)
     graph = build_graph(source, root, args.max_depth)
-    if args.stage == 3 or args.stage == 4:
+    if args.stage in (GRAPH_STAGE, REVERSE_STAGE):
         for package, neighbors in graph.items():
             print(f"{package}: {', '.join(map(str, neighbors))}")
         return
@@ -52,13 +58,13 @@ def print_graph(args, source, root):
 def main():
     """Execute the requested stage and report errors to the console."""
     args = read_args()
-    if args.stage == 1:
+    if args.stage == CONFIG_STAGE:
         for name, value in vars(args).items():
             print(f"{name} = {value}")
         return
     try:
         source, root = source_and_root(args)
-        if args.stage == 2:
+        if args.stage == DIRECT_STAGE:
             print_direct(source, root)
         else:
             print_graph(args, source, root)
