@@ -2,8 +2,8 @@
 
 import unittest
 
+from src import repository
 from src.graph import build_graph
-from src.repository import TestRepository as GraphRepository
 from src.reverse import ReverseSource
 
 
@@ -13,7 +13,7 @@ class ReverseTests(unittest.TestCase):
     def setUp(self):
         """Create a reversed test repository."""
         self.source = ReverseSource(
-            GraphRepository("examples/test-repository.json")
+            repository.TestRepository("examples/test-repository.json")
         )
 
     def test_direct_reverse(self):

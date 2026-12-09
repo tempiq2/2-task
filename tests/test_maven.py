@@ -1,7 +1,7 @@
 """Offline Maven metadata and POM tests."""
 
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 from src.maven import Coordinate, MavenRepository
 
@@ -30,7 +30,7 @@ class FakeRepository(MavenRepository):
 
     def fetch(self, path):
         """Read one XML fixture."""
-        return ET.fromstring(POMS[path])
+        return element_tree.fromstring(POMS[path])
 
 
 class MavenTests(unittest.TestCase):

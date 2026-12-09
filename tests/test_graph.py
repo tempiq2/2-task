@@ -2,8 +2,8 @@
 
 import unittest
 
+from src import repository
 from src.graph import build_graph
-from src.repository import TestRepository as GraphRepository
 
 
 class GraphTests(unittest.TestCase):
@@ -11,7 +11,7 @@ class GraphTests(unittest.TestCase):
 
     def setUp(self):
         """Load the shared sample graph."""
-        self.repo = GraphRepository("examples/test-repository.json")
+        self.repo = repository.TestRepository("examples/test-repository.json")
 
     def test_cycle_preserved(self):
         graph = build_graph(self.repo, "A", 3)
